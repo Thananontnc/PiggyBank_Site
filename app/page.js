@@ -4,8 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
-const px = (name) => `${BASE}/pixel/${name}.svg`;
-const ss = (name) => `${BASE}/screenshots/${name}.png`;
+const px = (name) => `${BASE}/pixel/${name.endsWith(".svg") ? name : name + ".svg"}`;
+const ss = (name) => `${BASE}/screenshots/${name.endsWith(".png") ? name : name + ".png"}`;
 
 /* ── pixel sprite ───────────────────────────────────────────────── */
 function Spr({ name, size = 40, anim, filter, opacity, style = {} }) {
