@@ -3,10 +3,14 @@
 import { useState } from "react";
 import Link from "next/link";
 
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
+const px = (name) => `${BASE}/pixel/${name}.svg`;
+const ss = (name) => `${BASE}/screenshots/${name}.png`;
+
 /* ── pixel sprite ───────────────────────────────────────────────── */
 function Spr({ name, size = 40, anim, filter, opacity, style = {} }) {
   return (
-    <img src={`/pixel/${name}.svg`} width={size} height={size} alt=""
+    <img src={px(name)} width={size} height={size} alt=""
       style={{
         imageRendering: "pixelated",
         animation: anim,
@@ -22,7 +26,7 @@ function Spr({ name, size = 40, anim, filter, opacity, style = {} }) {
 /* ── absolute pixel deco ────────────────────────────────────────── */
 function D({ name, size, top, bottom, left, right, anim, filter, opacity = 1, zIndex = 0 }) {
   return (
-    <img src={`/pixel/${name}.svg`} width={size} height={size} alt=""
+    <img src={px(name)} width={size} height={size} alt=""
       style={{
         position: "absolute", imageRendering: "pixelated", pointerEvents: "none",
         top, bottom, left, right, zIndex, opacity,
@@ -72,7 +76,7 @@ function Marquee() {
       <div className="marquee-inner">
         {items.map((item, i) => (
           <div key={i} className="marquee-item">
-            <img src={`/pixel/${item.sprite}.svg`} width={20} height={20} alt=""
+            <img src={px(item.sprite)} width={20} height={20} alt=""
               style={{ imageRendering: "pixelated" }} />
             {item.text}
           </div>
@@ -143,7 +147,7 @@ function MockScreen() {
                 position: "relative", zIndex: 1,
                 transition: "all 0.18s",
               }}>
-                <img src={`/pixel/${t.sprite}.svg`} width={20} height={20} alt=""
+                <img src={px(t.sprite)} width={20} height={20} alt=""
                   style={{
                     imageRendering: "pixelated",
                     animation: isActive ? "bob 2.5s ease-in-out infinite" : "none",
@@ -202,7 +206,7 @@ function MockScreen() {
             padding: "3px 10px", fontSize: 10, color: "var(--muted)",
             display: "flex", alignItems: "center", gap: 6,
           }}>
-            <img src="/pixel/logo-piggy.svg" width={12} height={12} alt=""
+            <img src={px("logo-piggy.svg")} width={12} height={12} alt=""
               style={{ imageRendering: "pixelated" }} />
             <span>PiggyBank — </span>
             <span style={{ color: activeTab?.color, fontWeight: 700 }}>{activeTab?.thai}</span>
@@ -216,7 +220,7 @@ function MockScreen() {
             fontSize: 9, fontWeight: 800,
             color: activeTab?.dark, fontFamily: "'Baloo 2', sans-serif",
           }}>
-            <img src={`/pixel/${activeTab?.sprite}.svg`} width={10} height={10} alt=""
+            <img src={px(activeTab?.sprite)} width={10} height={10} alt=""
               style={{ imageRendering: "pixelated" }} />
             {activeTab?.label}
           </div>
@@ -227,7 +231,7 @@ function MockScreen() {
           {SCREEN_TABS.map(t => (
             <img
               key={t.id}
-              src={`/screenshots/${t.id}.png`}
+              src={ss(t.id)}
               alt={`PiggyBank ${t.label}`}
               style={{
                 width: "100%", display: "block",
@@ -327,7 +331,7 @@ export default function Home() {
       }}>
         {/* logo */}
         <Link href="/" style={{ display: "flex", alignItems: "center", gap: 8, textDecoration: "none", flexShrink: 0 }}>
-          <img src="/pixel/logo-piggy.svg" width={32} height={32} alt="PiggyBank"
+          <img src={px("logo-piggy.svg")} width={32} height={32} alt="PiggyBank"
             style={{ imageRendering: "pixelated", animation: "bob 3s ease-in-out infinite" }} />
           <span style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 900,
             fontSize: 19, color: "var(--text)" }}>PiggyBank</span>
@@ -347,7 +351,7 @@ export default function Home() {
 
         <div style={{ display: "flex", alignItems: "center", gap: 10, flexShrink: 0 }}>
           <a href="#pricing" className="btn-primary nav-cta-desktop" style={{ padding: "9px 20px", fontSize: 14 }}>
-            <img src="/pixel/piggy.svg" width={15} height={15} alt=""
+            <img src={px("piggy.svg")} width={15} height={15} alt=""
               style={{ imageRendering: "pixelated" }} />
             ฿990
           </a>
@@ -375,7 +379,7 @@ export default function Home() {
         <a href="#pricing" className="btn-primary"
           onClick={() => setNavOpen(false)}
           style={{ justifyContent: "center", fontSize: 16, marginTop: 4 }}>
-          <img src="/pixel/piggy.svg" width={18} height={18} alt=""
+          <img src={px("piggy.svg")} width={18} height={18} alt=""
             style={{ imageRendering: "pixelated" }} />
           ซื้อเลย ฿990
         </a>
@@ -434,7 +438,7 @@ export default function Home() {
           {/* Left: copy */}
           <div>
             <div className="badge" style={{ marginBottom: 20 }}>
-              <img src="/pixel/sparkle.svg" width={13} height={13} alt=""
+              <img src={px("sparkle.svg")} width={13} height={13} alt=""
                 style={{ imageRendering: "pixelated" }} />
               จ่ายครั้งเดียว · ใช้ได้ตลอด
             </div>
@@ -454,7 +458,7 @@ export default function Home() {
 
             <div className="hero-btns">
               <a href="#pricing" className="btn-primary" style={{ fontSize: 17 }}>
-                <img src="/pixel/piggy.svg" width={20} height={20} alt=""
+                <img src={px("piggy.svg")} width={20} height={20} alt=""
                   style={{ imageRendering: "pixelated" }} />
                 ซื้อเลย ฿990
               </a>
@@ -474,7 +478,7 @@ export default function Home() {
                   borderRadius: 999, padding: "5px 12px",
                   fontSize: 12, fontWeight: 700, color: "var(--muted)",
                 }}>
-                  <img src={`/pixel/${ico}.svg`} width={14} height={14} alt=""
+                  <img src={px(ico)} width={14} height={14} alt=""
                     style={{ imageRendering: "pixelated" }} />
                   {t}
                 </div>
@@ -502,7 +506,7 @@ export default function Home() {
             { sprite: "star",      n: "Win+Mac",   label: "รองรับทุก platform", color: "#f87171" },
           ].map(({ sprite, n, label, color }) => (
             <div key={label} className="stat-sign">
-              <img src={`/pixel/${sprite}.svg`} width={30} height={30} alt=""
+              <img src={px(sprite)} width={30} height={30} alt=""
                 style={{ imageRendering: "pixelated", filter: `drop-shadow(0 0 4px ${color}40)` }} />
               <div>
                 <div style={{ fontSize: 17, fontWeight: 900,
@@ -534,7 +538,7 @@ export default function Home() {
         <div className="section" style={{ position: "relative", zIndex: 1 }}>
           <div style={{ textAlign: "center", marginBottom: 52 }}>
             <div className="badge" style={{ marginBottom: 16 }}>
-              <img src="/pixel/nav-chart.svg" width={13} height={13} alt=""
+              <img src={px("nav-chart.svg")} width={13} height={13} alt=""
                 style={{ imageRendering: "pixelated" }} />
               Features
             </div>
@@ -552,7 +556,7 @@ export default function Home() {
               <div key={title} className={`card fc-${color}`}
                 style={{ display: "flex", flexDirection: "column", gap: 10, cursor: "default" }}>
                 <div className={`fc-icon fc-icon-${color}`}>
-                  <img src={`/pixel/${sprite}.svg`} width={28} height={28} alt=""
+                  <img src={px(sprite)} width={28} height={28} alt=""
                     style={{ imageRendering: "pixelated", animation: "bob 3s ease-in-out infinite" }} />
                 </div>
                 <h3 style={{ fontSize: 15, fontWeight: 800,
@@ -585,7 +589,7 @@ export default function Home() {
           <div style={{ textAlign: "center", marginBottom: 52 }}>
             <div className="badge" style={{ marginBottom: 16,
               background: "rgba(200,169,110,0.2)", borderColor: "#c8a96e", color: "#7a5a2a" }}>
-              <img src="/pixel/well.svg" width={13} height={13} alt=""
+              <img src={px("well.svg")} width={13} height={13} alt=""
                 style={{ imageRendering: "pixelated" }} />
               How it works
             </div>
@@ -614,7 +618,7 @@ export default function Home() {
                   display: "flex", alignItems: "center", justifyContent: "center",
                   boxShadow: `0 4px 0 ${color}60`,
                 }}>
-                  <img src={`/pixel/${sprite}.svg`} width={30} height={30} alt=""
+                  <img src={px(sprite)} width={30} height={30} alt=""
                     style={{ imageRendering: "pixelated", animation: "bob 3s ease-in-out infinite" }} />
                 </div>
                 <div style={{
@@ -656,11 +660,11 @@ export default function Home() {
           <div className="early-access-card">
             {/* floating piggy above card */}
             <div style={{ marginBottom: 20 }}>
-              <img src="/pixel/piggy.svg" width={72} height={72} alt=""
+              <img src={px("piggy.svg")} width={72} height={72} alt=""
                 style={{ imageRendering: "pixelated", animation: "bob 2.5s ease-in-out infinite" }} />
             </div>
             <div className="badge" style={{ marginBottom: 18, display: "inline-flex" }}>
-              <img src="/pixel/star.svg" width={13} height={13} alt=""
+              <img src={px("star.svg")} width={13} height={13} alt=""
                 style={{ imageRendering: "pixelated" }} />
               Early Access — เป็นคนแรก
             </div>
@@ -675,7 +679,7 @@ export default function Home() {
             </p>
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }}>
               <a href="#pricing" className="btn-primary" style={{ fontSize: 16 }}>
-                <img src="/pixel/piggy.svg" width={18} height={18} alt=""
+                <img src={px("piggy.svg")} width={18} height={18} alt=""
                   style={{ imageRendering: "pixelated" }} />
                 ซื้อในราคา Early Access — ฿990
               </a>
@@ -696,7 +700,7 @@ export default function Home() {
           <div style={{ textAlign: "center", marginBottom: 44 }}>
             <div className="badge" style={{ marginBottom: 16,
               background: "rgba(200,169,110,0.2)", borderColor: "#c8a96e", color: "#7a5a2a" }}>
-              <img src="/pixel/heart.svg" width={13} height={13} alt=""
+              <img src={px("heart.svg")} width={13} height={13} alt=""
                 style={{ imageRendering: "pixelated" }} />
               Privacy & Legal
             </div>
@@ -745,7 +749,7 @@ export default function Home() {
           {/* header */}
           <div style={{ textAlign: "center", marginBottom: 40 }}>
             <div className="badge" style={{ marginBottom: 14 }}>
-              <img src="/pixel/coin.svg" width={13} height={13} alt=""
+              <img src={px("coin.svg")} width={13} height={13} alt=""
                 style={{ imageRendering: "pixelated" }} />
               วิธีชำระเงิน
             </div>
@@ -822,7 +826,7 @@ export default function Home() {
 
         <div className="section" style={{ textAlign: "center", position: "relative", zIndex: 1 }}>
           <div className="badge" style={{ marginBottom: 16 }}>
-            <img src="/pixel/moneybag.svg" width={13} height={13} alt=""
+            <img src={px("moneybag.svg")} width={13} height={13} alt=""
               style={{ imageRendering: "pixelated" }} />
             Pricing
           </div>
@@ -846,10 +850,10 @@ export default function Home() {
                 boxShadow: "0 4px 0 var(--primary-d), 0 6px 16px rgba(255,157,108,0.4)",
                 whiteSpace: "nowrap", display: "flex", alignItems: "center", gap: 7,
               }}>
-                <img src="/pixel/star.svg" width={14} height={14} alt=""
+                <img src={px("star.svg")} width={14} height={14} alt=""
                   style={{ imageRendering: "pixelated" }} />
                 🎉 Early Access
-                <img src="/pixel/star.svg" width={14} height={14} alt=""
+                <img src={px("star.svg")} width={14} height={14} alt=""
                   style={{ imageRendering: "pixelated" }} />
               </div>
 
@@ -858,7 +862,7 @@ export default function Home() {
                 display: "flex", alignItems: "center", gap: 14,
                 marginTop: 16, marginBottom: 20,
               }}>
-                <img src="/pixel/piggy.svg" width={56} height={56} alt=""
+                <img src={px("piggy.svg")} width={56} height={56} alt=""
                   style={{ imageRendering: "pixelated", animation: "bob 2.5s ease-in-out infinite", flexShrink: 0 }} />
                 <div style={{ textAlign: "left" }}>
                   <div style={{ fontSize: 20, fontWeight: 900,
@@ -930,7 +934,7 @@ export default function Home() {
                       background: `${color}18`, border: `1.5px solid ${color}45`,
                       display: "flex", alignItems: "center", justifyContent: "center",
                     }}>
-                      <img src={`/pixel/${sprite}.svg`} width={14} height={14} alt=""
+                      <img src={px(sprite)} width={14} height={14} alt=""
                         style={{ imageRendering: "pixelated" }} />
                     </div>
                     {label}
@@ -952,7 +956,7 @@ export default function Home() {
               {/* CTA */}
               <a href="https://promptpay.io/YOUR_PHONE/990" className="btn-green"
                 style={{ width: "100%", justifyContent: "center", fontSize: 17 }}>
-                <img src="/pixel/moneybag.svg" width={20} height={20} alt=""
+                <img src={px("moneybag.svg")} width={20} height={20} alt=""
                   style={{ imageRendering: "pixelated" }} />
                 ซื้อเลย — ฿990
               </a>
@@ -980,7 +984,7 @@ export default function Home() {
                 <div className="proof-num">{n}</div>
                 <div style={{ fontSize: 13, color: "var(--muted)", fontWeight: 600,
                   display: "flex", alignItems: "center", gap: 5, justifyContent: "center", marginTop: 4 }}>
-                  <img src={`/pixel/${sprite}.svg`} width={14} height={14} alt=""
+                  <img src={px(sprite)} width={14} height={14} alt=""
                     style={{ imageRendering: "pixelated" }} />
                   {label}
                 </div>
@@ -1038,7 +1042,7 @@ export default function Home() {
           <div style={{ textAlign: "center", marginBottom: 44 }}>
             <div className="badge" style={{ marginBottom: 16,
               background: "rgba(255,157,108,0.12)", borderColor: "var(--primary)", color: "#ffb894" }}>
-              <img src="/pixel/owl.svg" width={13} height={13} alt=""
+              <img src={px("owl.svg")} width={13} height={13} alt=""
                 style={{ imageRendering: "pixelated" }} />
               FAQ
             </div>
@@ -1088,7 +1092,7 @@ export default function Home() {
 
         <div style={{ position: "relative", zIndex: 1 }}>
           <div style={{ display: "flex", justifyContent: "center", marginBottom: 16 }}>
-            <img src="/pixel/piggy.svg" width={64} height={64} alt=""
+            <img src={px("piggy.svg")} width={64} height={64} alt=""
               style={{ imageRendering: "pixelated", animation: "bob 2.5s ease-in-out infinite" }} />
           </div>
           <h2 style={{ fontSize: "clamp(28px,5vw,50px)", fontWeight: 900, color: "white",
@@ -1103,7 +1107,7 @@ export default function Home() {
           <a href="#pricing" className="btn-outline"
             style={{ background: "white", fontSize: 19, padding: "15px 40px",
               boxShadow: "0 6px 0 var(--primary-d), 0 10px 24px rgba(0,0,0,0.15)" }}>
-            <img src="/pixel/piggy.svg" width={24} height={24} alt=""
+            <img src={px("piggy.svg")} width={24} height={24} alt=""
               style={{ imageRendering: "pixelated" }} />
             ซื้อเลยวันนี้ — ฿990
           </a>
@@ -1136,7 +1140,7 @@ export default function Home() {
           display: "flex", justifyContent: "space-between", alignItems: "center",
           flexWrap: "wrap", gap: 16 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <img src="/pixel/logo-piggy.svg" width={30} height={30} alt=""
+            <img src={px("logo-piggy.svg")} width={30} height={30} alt=""
               style={{ imageRendering: "pixelated", animation: "bob 3s ease-in-out infinite" }} />
             <div>
               <div style={{ fontFamily: "'Baloo 2',sans-serif", fontWeight: 900,
@@ -1149,7 +1153,7 @@ export default function Home() {
 
           <div style={{ fontSize: 12, color: "rgba(245,224,200,0.35)", textAlign: "center", lineHeight: 1.8 }}>
             © 2025 PiggyBank · สงวนลิขสิทธิ์ · Made with{" "}
-            <img src="/pixel/heart.svg" width={12} height={12} alt="❤"
+            <img src={px("heart.svg")} width={12} height={12} alt="❤"
               style={{ imageRendering: "pixelated", display: "inline" }} />{" "}
             ในไทย
             <br />
