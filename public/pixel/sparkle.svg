@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9" shape-rendering="crispEdges" image-rendering="pixelated">
+  <!-- 4-point sparkle star -->
+  <rect x="4" y="0" width="1" height="1" fill="#fde68a"/>
+  <rect x="4" y="1" width="1" height="1" fill="#fbbf24"/>
+  <rect x="3" y="2" width="3" height="1" fill="#fbbf24"/>
+  <rect x="0" y="4" width="1" height="1" fill="#fde68a"/>
+  <rect x="1" y="4" width="1" height="1" fill="#fbbf24"/>
+  <rect x="2" y="3" width="1" height="3" fill="#fbbf24"/>
+  <!-- center bright -->
+  <rect x="3" y="3" width="3" height="3" fill="#fffbeb"/>
+  <rect x="4" y="4" width="1" height="1" fill="#ffffff"/>
+  <!-- right arm -->
+  <rect x="6" y="3" width="1" height="3" fill="#fbbf24"/>
+  <rect x="7" y="4" width="1" height="1" fill="#fbbf24"/>
+  <rect x="8" y="4" width="1" height="1" fill="#fde68a"/>
+  <!-- bottom arm -->
+  <rect x="3" y="6" width="3" height="1" fill="#fbbf24"/>
+  <rect x="4" y="7" width="1" height="1" fill="#fbbf24"/>
+  <rect x="4" y="8" width="1" height="1" fill="#fde68a"/>
+</svg>
